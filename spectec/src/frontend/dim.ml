@@ -92,7 +92,8 @@ let check_typid _dims _ctx _id = ()   (* Types are always global *)
 let check_gramid _dims _ctx _id = ()  (* Grammars are always global *)
 
 let check_varid dims ctx mode id =
-  dims := Map.add_to_list id.it (id.at, ctx, mode) !dims
+  let ctxs = Option.value (Map.find_opt id.it !dims) ~default:[] in
+  dims := Map.add id.it ((id.at, ctx, mode)::ctxs) !dims
 
 let uncheck_varid dims id =
   dims := Map.remove id.it !dims
